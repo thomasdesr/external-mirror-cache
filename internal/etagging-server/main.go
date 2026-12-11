@@ -48,7 +48,7 @@ func withEtag(root *os.Root, next http.Handler) http.Handler {
 		case http.MethodHead, http.MethodGet:
 			etag, err := generateEtag(root, r.URL.Path)
 			if err == nil {
-				w.Header().Set("Etag", strconv.Quote(etag))
+				w.Header().Set("ETag", strconv.Quote(etag))
 			}
 		}
 
